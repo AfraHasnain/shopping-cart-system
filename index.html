@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>THRIFTIN — Premium Luxury Watches</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Jost", sans-serif;
+        background: #0a1428;
+        color: #fff;
+      }
+      h1,
+      h2,
+      .logo,
+      .card-body b,
+      footer b {
+        font-family: "Cormorant Garamond", serif;
+      }
+
+      /* ===== HEADER - ZOOM + LINE ===== */
+      header {
+        padding: 22px 6%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        background: #0a1428;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        border-bottom: 1px solid rgba(201, 162, 39, 0.35);
+      }
+      .logo {
+        font-size: 32px;
+        letter-spacing: 6px;
+        color: #c9a227;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 0.3s;
+      }
+      .logo:hover {
+        transform: scale(1.05);
+      }
+      .logo span {
+        color: #fff;
+        font-weight: 400;
+        font-size: 16px;
+        letter-spacing: 2px;
+      }
+      nav {
+        display: flex;
+        gap: 30px;
+        flex-wrap: wrap;
+      }
+      nav a {
+        color: #d8d8d8;
+        text-decoration: none;
+        font-size: 12.5px;
+        letter-spacing: 1.5px;
+        position: relative;
+        padding-bottom: 6px;
+        display: inline-block;
+        transition:
+          color 0.3s,
+          transform 0.3s;
+      }
+      nav a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 2px;
+        background: #c9a227;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.3s ease;
+      }
+      nav a:hover {
+        color: #c9a227;
+        transform: scale(1.12);
+      }
+      nav a:hover::after {
+        transform: scaleX(1);
+      }
+      .icons {
+        display: flex;
+        gap: 18px;
+        font-size: 18px;
+        align-items: center;
+      }
+      .icons a {
+        color: #fff;
+        text-decoration: none;
+        display: inline-block;
+        transition:
+          transform 0.3s,
+          color 0.3s;
+      }
+      .icons a:hover {
+        color: #c9a227;
+        transform: scale(1.25);
+      }
+      .badge {
+        background: #c9a227;
+        color: #000;
+        font-size: 11px;
+        padding: 2px 7px;
+        border-radius: 20px;
+        font-weight: 700;
+      }
+
+      /* HERO */
+      .hero {
+        padding: 40px 6% 10px;
+        text-align: center;
+      }
+      .hero small {
+        letter-spacing: 4px;
+        color: #c9a227;
+        font-size: 12px;
+      }
+      .hero h1 {
+        font-size: 48px;
+        font-weight: 600;
+        margin: 10px 0 8px;
+      }
+      .hero p {
+        color: #b8bec9;
+        max-width: 600px;
+        margin: 0 auto;
+        font-weight: 300;
+      }
+      .divider {
+        width: 80px;
+        height: 1px;
+        background: #c9a227;
+        margin: 22px auto;
+      }
+      h2 {
+        padding: 5px 6% 20px;
+        font-size: 28px;
+        font-weight: 600;
+      }
+      h2 span {
+        color: #c9a227;
+      }
+
+      /* CART */
+      .cart-wrap {
+        padding: 0 6%;
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+      .cart-table {
+        flex: 2;
+        background: #fff;
+        color: #111;
+        min-width: 320px;
+      }
+      .cart-table table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      .cart-table th {
+        font-size: 12px;
+        text-align: left;
+        padding: 16px;
+        border-bottom: 1px solid #ddd;
+      }
+      .cart-table td {
+        padding: 14px 10px;
+        border-bottom: 1px solid #eee;
+        vertical-align: middle;
+      }
+      .prod {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .prod img {
+        width: 64px;
+        height: 64px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 2px solid #c9a227;
+      }
+      .prod b {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 17px;
+      }
+      .prod small {
+        color: #888;
+        font-size: 11px;
+        letter-spacing: 1px;
+      }
+      .qty {
+        display: flex;
+        align-items: center;
+        border: 1px solid #ccc;
+        width: fit-content;
+      }
+      .qty button {
+        width: 30px;
+        height: 30px;
+        border: none;
+        background: #f5f5f5;
+        cursor: pointer;
+        font-size: 16px;
+        transition:
+          transform 0.2s,
+          background 0.2s;
+      }
+      .qty button:hover {
+        background: #c9a227;
+        color: #fff;
+        transform: scale(1.15);
+      }
+      .qty span {
+        width: 30px;
+        text-align: center;
+      }
+      .remove {
+        border: none;
+        background: none;
+        color: #999;
+        cursor: pointer;
+        font-size: 16px;
+        transition: transform 0.2s;
+      }
+      .remove:hover {
+        color: red;
+        transform: scale(1.3);
+      }
+      .empty {
+        padding: 30px;
+        text-align: center;
+        color: #777;
+      }
+      .summary {
+        flex: 1;
+        background: #fff;
+        color: #111;
+        padding: 22px;
+        min-width: 260px;
+        height: fit-content;
+        border-top: 3px solid #c9a227;
+      }
+      .summary h3 {
+        font-size: 16px;
+        margin-bottom: 12px;
+      }
+      .voucher {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+      .voucher input {
+        flex: 1;
+        padding: 11px;
+        border: 1px solid #ddd;
+        outline: none;
+      }
+      .voucher input:focus {
+        border-color: #c9a227;
+      }
+      .voucher button {
+        background: #0a1428;
+        color: #fff;
+        border: none;
+        padding: 11px 18px;
+        cursor: pointer;
+        font-weight: 600;
+        transition:
+          transform 0.3s,
+          background 0.3s;
+      }
+      .voucher button:hover {
+        background: #c9a227;
+        color: #000;
+        transform: scale(1.08);
+      }
+      .row {
+        display: flex;
+        justify-content: space-between;
+        margin: 10px 0;
+        font-size: 14px;
+      }
+      .row.total {
+        font-weight: 700;
+        font-size: 17px;
+        border-top: 1px solid #eee;
+        padding-top: 12px;
+      }
+      .checkout {
+        width: 100%;
+        background: #0a1428;
+        color: #fff;
+        border: none;
+        padding: 14px;
+        font-size: 15px;
+        cursor: pointer;
+        margin-top: 12px;
+        font-weight: 600;
+        letter-spacing: 1px;
+        transition:
+          transform 0.3s,
+          background 0.3s;
+      }
+      .checkout:hover {
+        background: #c9a227;
+        color: #000;
+        transform: scale(1.03);
+      }
+
+      /* PRODUCTS */
+      .cont-shop {
+        text-align: center;
+        color: #9aa0a6;
+        margin: 42px 0 16px;
+        font-size: 13px;
+        letter-spacing: 3px;
+      }
+      .products {
+        padding: 0 6% 50px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+      }
+      @media (max-width: 850px) {
+        .products {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .hero h1 {
+          font-size: 34px;
+        }
+      }
+      .card {
+        background: #fff;
+        color: #111;
+        overflow: hidden;
+        position: relative;
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+      }
+      .card:hover {
+        transform: scale(1.03);
+        box-shadow: 0 20px 35px rgba(201, 162, 39, 0.3);
+      }
+      .card img {
+        width: 100%;
+        height: 260px;
+        object-fit: cover;
+        transition: transform 0.5s;
+      }
+      .card:hover img {
+        transform: scale(1.08);
+      }
+      .tag {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        background: #c9a227;
+        color: #000;
+        font-size: 10px;
+        padding: 5px 10px;
+        letter-spacing: 1px;
+        font-weight: 600;
+        z-index: 2;
+      }
+      .card-body {
+        padding: 16px;
+        text-align: center;
+      }
+      .card-body small {
+        color: #999;
+        letter-spacing: 2px;
+        font-size: 11px;
+      }
+      .card-body b {
+        font-size: 20px;
+        display: block;
+        margin: 4px 0;
+      }
+      .stars {
+        color: #c9a227;
+        font-size: 13px;
+        letter-spacing: 2px;
+      }
+      .card-body p {
+        color: #0a1428;
+        font-weight: 600;
+        margin: 8px 0 12px;
+        font-size: 16px;
+      }
+      .card-body button {
+        background: #0a1428;
+        color: #fff;
+        border: none;
+        padding: 11px 22px;
+        cursor: pointer;
+        border-radius: 25px;
+        font-size: 14px;
+        transition:
+          transform 0.3s,
+          background 0.3s;
+      }
+      .card-body button:hover {
+        background: #c9a227;
+        color: #000;
+        transform: scale(1.15);
+      }
+
+      /* FOOTER */
+      footer {
+        background: #050a14;
+        padding: 40px 6% 20px;
+        border-top: 1px solid rgba(201, 162, 39, 0.3);
+      }
+      .foot-grid {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 30px;
+      }
+      footer b {
+        color: #c9a227;
+        font-size: 28px;
+        letter-spacing: 4px;
+      }
+      footer h4 {
+        color: #fff;
+        margin-bottom: 12px;
+        font-size: 14px;
+        letter-spacing: 2px;
+      }
+      footer a {
+        display: inline-block;
+        color: #a9afba;
+        text-decoration: none;
+        margin: 7px 0;
+        font-size: 13.5px;
+        position: relative;
+        padding-bottom: 3px;
+        transition:
+          color 0.3s,
+          transform 0.3s;
+      }
+      footer a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 1.5px;
+        background: #c9a227;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.3s;
+      }
+      footer a:hover {
+        color: #c9a227;
+        transform: scale(1.08);
+      }
+      footer a:hover::after {
+        transform: scaleX(1);
+      }
+      .copyright {
+        text-align: center;
+        color: #666;
+        font-size: 12px;
+        margin-top: 30px;
+        border-top: 1px solid #222;
+        padding-top: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo">THRIFTIN <span>LUXE</span></div>
+      <nav>
+        <a href="#">HOME</a>
+        <a href="#">COLLECTIONS</a>
+        <a href="#">LUXURY WATCHES</a>
+        <a href="#">SHOWROOMS</a>
+        <a href="#">ABOUT</a>
+        <a href="#">CONTACT</a>
+      </nav>
+      <div class="icons">
+        <a href="#" title="Search">🔍</a
+        ><a href="#" title="Cart"
+          >🛒 <span class="badge" id="cartCount">0</span></a
+        ><a href="#" title="Wishlist">♡</a><a href="#" title="Account">👤</a>
+      </div>
+    </header>
+
+    <div class="hero">
+      <small>✦ PREMIUM • ELEGANT • TIMELESS ✦</small>
+      <h1>Luxury Watches Collection</h1>
+      <p>
+        Curated premium timepieces for those who value elegance, craftsmanship
+        and timeless style.
+      </p>
+      <div class="divider"></div>
+    </div>
+
+    <h2>Shopping <span>Cart</span></h2>
+
+    <div class="cart-wrap">
+      <div class="cart-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Unit Price</th>
+              <th>QTY</th>
+              <th>Total</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="cartBody"></tbody>
+        </table>
+        <div id="emptyMsg" class="empty">
+          Your cart is empty. Add a luxury watch below.
+        </div>
+      </div>
+      <div class="summary">
+        <h3>Do you have a voucher?</h3>
+        <div class="voucher">
+          <input id="voucherInput" placeholder="Enter the code" /><button
+            onclick="applyVoucher()"
+          >
+            Redeem
+          </button>
+        </div>
+        <p id="voucherMsg" style="font-size: 12px; color: green"></p>
+        <div class="row">
+          <span>Subtotal</span><span id="subtotal">Rs 0</span>
+        </div>
+        <div class="row">
+          <span>Discount</span><span id="discount">- Rs 0</span>
+        </div>
+        <div class="row total">
+          <span>Total</span><span id="total">Rs 0</span>
+        </div>
+        <button class="checkout" onclick="checkout()">Checkout →</button>
+      </div>
+    </div>
+
+    <p class="cont-shop">— CONTINUE SHOPPING —</p>
+    <div class="products" id="productList"></div>
+
+    <footer>
+      <div class="foot-grid">
+        <div>
+          <b>THRIFTIN</b>
+          <p
+            style="
+              color: #a9afba;
+              margin-top: 10px;
+              max-width: 260px;
+              line-height: 1.6;
+            "
+          >
+            Premium Luxury Watches. Authentic, Elegant & Timeless. Crafted for
+            the modern elite.
+          </p>
+        </div>
+        <div>
+          <h4>SHOP</h4>
+          <a href="#">Luxury Watches</a><br /><a href="#">Limited Edition</a
+          ><br /><a href="#">New Arrivals</a><br /><a href="#">Best Sellers</a>
+        </div>
+        <div>
+          <h4>COMPANY</h4>
+          <a href="#">About Us</a><br /><a href="#">Showrooms</a><br /><a
+            href="#"
+            >Authentication</a
+          ><br /><a href="#">Careers</a>
+        </div>
+        <div>
+          <h4>SUPPORT</h4>
+          <a href="#">Contact Us</a><br /><a href="#">Shipping & Returns</a
+          ><br /><a href="#">Warranty</a><br /><a href="#">FAQs</a>
+        </div>
+        <div>
+          <h4>CONTACT</h4>
+          <a href="#">Karachi, Pakistan</a><br /><a href="#">+92 300 1234567</a
+          ><br /><a href="#">hello@thriftin.com</a>
+        </div>
+      </div>
+      <div class="copyright">
+        © 2026 THRIFTIN LUXE — All Rights Reserved | Premium Luxury Watches
+      </div>
+    </footer>
+
+    <script>
+      const products = [
+        {
+          id: 1,
+          name: "Rolex Gold Classic",
+          category: "PREMIUM LUXURY",
+          price: 2450000,
+          tag: "BEST SELLER",
+          img: "image/gold.jpg",
+        },
+        {
+          id: 2,
+          name: "Patek Grand Complication",
+          category: "HAUTE HOROLOGY",
+          price: 5250000,
+          tag: "LIMITED",
+          img: "image/grand.jpg",
+        },
+        {
+          id: 3,
+          name: "Audemars Royal Oak ",
+          category: "ROYAL OAK",
+          price: 3890000,
+          tag: "NEW",
+          img: "image/royal.jpg",
+        },
+        {
+          id: 4,
+          name: "Omega Moon Elegance",
+          category: "ICONIC CHRONO",
+          price: 1750000,
+          tag: "POPULAR",
+          img: "image/omega.jpg",
+        },
+      ];
+      let cart = [];
+      let discountRate = 0;
+
+      const displayProducts = () => {
+        document.getElementById("productList").innerHTML = products
+          .map(
+            (p) => `
+      <div class="card">
+        <span class="tag">${p.tag}</span>
+        <img src="${p.img}">
+        <div class="card-body"><small>${p.category}</small><b>${p.name}</b><div class="stars">★★★★★</div><p>Rs ${p.price.toLocaleString()}</p><button onclick="addToCart(${p.id})">Add to Cart</button></div>
+      </div>`,
+          )
+          .join("");
+      };
+
+      const addToCart = (id) => {
+        const product = products.find((p) => p.id === id);
+        const existing = cart.find((item) => item.id === id);
+        if (existing) {
+          cart = cart.map((item) =>
+            item.id === id ? { ...item, qty: item.qty + 1 } : item,
+          );
+        } else {
+          cart = [...cart, { ...product, qty: 1 }];
+        }
+        renderCart();
+      };
+      const increaseQty = (id) => {
+        cart = cart.map((item) =>
+          item.id === id ? { ...item, qty: item.qty + 1 } : item,
+        );
+        renderCart();
+      };
+      const decreaseQty = (id) => {
+        cart = cart
+          .map((item) =>
+            item.id === id ? { ...item, qty: item.qty - 1 } : item,
+          )
+          .filter((item) => item.qty > 0);
+        renderCart();
+      };
+      const removeFromCart = (id) => {
+        cart = cart.filter((item) => item.id !== id);
+        renderCart();
+      };
+
+      const renderCart = () => {
+        const body = document.getElementById("cartBody");
+        document.getElementById("emptyMsg").style.display =
+          cart.length === 0 ? "block" : "none";
+        body.innerHTML = cart
+          .map(
+            (item) => `
+      <tr><td><div class="prod"><img src="${item.img}"><div><b>${item.name}</b><br><small>${item.category}</small></div></div></td>
+      <td>Rs ${item.price.toLocaleString()}</td>
+      <td><div class="qty"><button onclick="decreaseQty(${item.id})">-</button><span>${item.qty}</span><button onclick="increaseQty(${item.id})">+</button></div></td>
+      <td><b>Rs ${(item.price * item.qty).toLocaleString()}</b></td>
+      <td><button class="remove" onclick="removeFromCart(${item.id})">✕</button></td></tr>`,
+          )
+          .join("");
+        const subtotal = cart.reduce(
+          (sum, item) => sum + item.price * item.qty,
+          0,
+        );
+        const discount = subtotal * discountRate;
+        const total = subtotal - discount;
+        document.getElementById("subtotal").innerText =
+          "Rs " + subtotal.toLocaleString();
+        document.getElementById("discount").innerText =
+          "- Rs " + discount.toLocaleString();
+        document.getElementById("total").innerText =
+          "Rs " + total.toLocaleString();
+        document.getElementById("cartCount").innerText = cart.reduce(
+          (s, i) => s + i.qty,
+          0,
+        );
+      };
+      const applyVoucher = () => {
+        const code = document
+          .getElementById("voucherInput")
+          .value.trim()
+          .toUpperCase();
+        if (code === "LUXE10") {
+          discountRate = 0.1;
+          document.getElementById("voucherMsg").innerText =
+            "10% Discount Applied!";
+        } else if (code === "GOLD20") {
+          discountRate = 0.2;
+          document.getElementById("voucherMsg").innerText =
+            "20% Discount Applied!";
+        } else {
+          discountRate = 0;
+          document.getElementById("voucherMsg").innerText =
+            "Invalid code. Try LUXE10";
+        }
+        renderCart();
+      };
+      const checkout = () => {
+        if (cart.length === 0) return alert("Cart is empty!");
+        alert(
+          "Order Placed! Total: " + document.getElementById("total").innerText,
+        );
+        cart = [];
+        discountRate = 0;
+        renderCart();
+      };
+      displayProducts();
+      renderCart();
+    </script>
+  </body>
+</html>
